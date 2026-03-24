@@ -9,12 +9,17 @@ let donations = [];
 app.post("/webhook", (req, res) => {
     const data = req.body;
 
-    console.log("Donation masuk:", data);
+    console.log("Webhook masuk:", data);
+
+    // Flexible mapping (Sociabuzz)
+    const name = data.name || data.from || data.user_name || "Unknown";
+    const amount = data.amount || data.price || data.net_amount || 0;
+    const message = data.message || data.note || "";
 
     donations.push({
-        name: data.donator || "Unknown",
-        amount: data.amount || 0,
-        message: data.message || ""
+        name: name,
+        amount: amount,
+        message: message
     });
 
     res.sendStatus(200);
